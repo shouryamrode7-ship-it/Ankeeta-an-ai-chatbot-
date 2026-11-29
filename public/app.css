@@ -701,3 +701,7 @@ html[data-theme="light"] .foot, html[data-theme="light"] .foot * { color: #3d223
 .welcome { min-height: calc(100dvh - 150px); padding-top: var(--s10); }
 .about { padding-top: var(--s10); }
 .composer-wrap::before { display: none; }
+
+/* scrolling still works; the bars are just hidden */
+html, body, * { scrollbar-width: none; -ms-overflow-style: none; }
+*::-webkit-scrollbar { display: none; width: 0; height: 0; }
