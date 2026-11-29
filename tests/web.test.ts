@@ -103,3 +103,24 @@ describe("web chat", () => {
     for (const body of bad) expect((await request(app).post("/api/chat").send(body)).status).toBe(400);
   });
 });
+
+describe("security headers", () => {
+  it("sets CSP, no-framing, no-referrer, permissions policy and no-store on the API", async () => {
+    const { app } = makeHarness();
+    const res = await request(app).post("/api/chat/start").send({ sessionId: S1 });
+    expect(res.headers["content-security-policy"]).toContain("frame-ancestors 'none'");
+    expect(res.headers["content-security-policy"]).toContain("script-src 'self'");
+    expect(res.headers["referrer-policy"]).toBe("no-referrer");
+    expect(res.headers["permissions-policy"]).toContain("camera=()");
+    expect(res.headers["cache-control"]).toBe("no-store");
+    expect(res.headers["x-powered-by"]).toBeUndefined();
+    expect(res.headers["x-content-type-options"]).toBe("nosniff");
+  });
+
+  it("does not serve dotfiles or source files", async () => {
+    const { app } = makeHarness();
+    for (const path of ["/.env", "/.git/config", "/package.json", "/src/app.ts", "/data/ankeeta.db"]) {
+      expect((await request(app).get(path)).status).toBe(404);
+    }
+  });
+});

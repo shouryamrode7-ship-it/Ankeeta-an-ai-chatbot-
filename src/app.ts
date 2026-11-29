@@ -1,4 +1,5 @@
 import express, { type ErrorRequestHandler, type Express } from "express";
+import rateLimit from "express-rate-limit";
 import helmet from "helmet";
 import { fileURLToPath } from "node:url";
 import type { Ankeeta } from "./ankeeta.js";
@@ -34,7 +35,40 @@ export function createApp(deps: AppDeps): Express {
 
   app.disable("x-powered-by");
   app.set("trust proxy", 1); // Render/Railway/Fly terminate TLS in front of us
-  app.use(helmet());
+  app.use(
+    helmet({
+      // Defaults already block inline scripts, plugins and framing by other sites; make framing explicit.
+      contentSecurityPolicy: {
+        directives: {
+          ...helmet.contentSecurityPolicy.getDefaultDirectives(),
+          "frame-ancestors": ["'none'"],
+          "form-action": ["'self'"],
+        },
+      },
+      referrerPolicy: { policy: "no-referrer" },
+    }),
+  );
+  // Browser features the site never uses stay off; the microphone is kept for voice dictation.
+  app.use((_req, res, next) => {
+    res.setHeader("Permissions-Policy", "camera=(), geolocation=(), payment=(), usb=(), microphone=(self)");
+    next();
+  });
+  // API answers are private to the caller and must not be stored by browsers or shared caches.
+  app.use(["/api", "/health"], (_req, res, next) => {
+    res.setHeader("Cache-Control", "no-store");
+    next();
+  });
+  // Broad per-IP ceiling for everything except signed webhooks (those are authenticated by signature).
+  app.use(
+    rateLimit({
+      windowMs: 60_000,
+      limit: 300,
+      standardHeaders: "draft-7",
+      legacyHeaders: false,
+      skip: (req) => req.path.startsWith("/webhook/"),
+      message: { error: "Too many requests, slow down a little." },
+    }),
+  );
 
   app.use(createHealthRouter(config));
   app.use(createLinksRouter(config));

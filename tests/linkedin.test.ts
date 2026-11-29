@@ -121,3 +121,14 @@ describe("/webhook/linkedin partner adapter", () => {
     expect(delivered).toEqual([{ to: "p1", text: "Thanks for sharing. You said: hi" }]);
   });
 });
+
+describe("admin key brute-force guard", () => {
+  it("locks out an IP after 10 wrong keys", async () => {
+    const { app } = makeHarness(baseEnv);
+    let last = 0;
+    for (let i = 0; i < 11; i++) {
+      last = (await request(app).post("/api/linkedin/draft-reply").set("x-api-key", `wrong-${i}`).send({ message: "hi" })).status;
+    }
+    expect(last).toBe(429);
+  });
+});

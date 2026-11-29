@@ -127,6 +127,10 @@ export function configWarnings(config: Config): string[] {
   const warnings: string[] = [];
   if (!config.llm.apiKey) warnings.push("LLM_API_KEY is not set – Ankeeta cannot generate replies.");
 
+  if (config.linkedin.adminApiKey && config.linkedin.adminApiKey.length < 24) {
+    warnings.push("ADMIN_API_KEY is short – use at least 24 random characters (e.g. `openssl rand -hex 24`).");
+  }
+
   const ig = config.instagram;
   if (ig.accessToken || ig.appSecret) {
     if (!ig.accessToken) warnings.push("Instagram: INSTAGRAM_ACCESS_TOKEN is not set – replies cannot be sent.");

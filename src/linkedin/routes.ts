@@ -75,7 +75,17 @@ export function createLinkedInApiRouter(deps: LinkedInDeps): Router {
     }),
   );
 
-  router.post("/draft-reply", requireAdminKey(config), express.json({ limit: "100kb" }), async (req, res) => {
+  // Slow down anyone guessing the admin key: 10 failed attempts per 15 minutes per IP.
+  const failedAuth = rateLimit({
+    windowMs: 15 * 60_000,
+    limit: 10,
+    skipSuccessfulRequests: true,
+    standardHeaders: "draft-7",
+    legacyHeaders: false,
+    message: { error: "Too many failed attempts. Try again later." },
+  });
+
+  router.post("/draft-reply", failedAuth, requireAdminKey(config), express.json({ limit: "100kb" }), async (req, res) => {
     const body = (req.body ?? {}) as Record<string, unknown>;
     const message = typeof body.message === "string" ? body.message.trim() : "";
 
