@@ -653,9 +653,12 @@ html[data-theme="light"] .welcome h1 .pink { color: #d6336c; }
 html[data-theme="light"] .foot, html[data-theme="light"] .foot * { color: #6b4a58; }
 html[data-theme="dark"] .foot, html[data-theme="dark"] .foot * { text-shadow: 0 1px 8px rgba(0,0,0,.6); }
 
-/* photo backgrounds (used only when bg-night.jpg / bg-day.jpg exist) */
-html.photo-dark[data-theme="dark"] #scene, html.photo-light[data-theme="light"] #scene { background: var(--photo-dark) center / cover no-repeat; }
+/* photo backgrounds: the tiny blurred copy is the second layer, so something nice shows from the very first paint */
+html.photo-dark[data-theme="dark"] #scene { background-image: var(--photo-dark); }
 html.photo-light[data-theme="light"] #scene { background-image: var(--photo-light); }
+html.photo-dark[data-theme="dark"] #scene, html.photo-light[data-theme="light"] #scene { background-size: cover; background-position: center; background-repeat: no-repeat; }
+html.photo-dark[data-theme="dark"] { background: var(--tiny-dark) center / cover no-repeat #150c2a; }
+html.photo-light[data-theme="light"] { background: var(--tiny-light) center / cover no-repeat #ffe9f0; }
 html.photo-dark[data-theme="dark"] #scene svg, html.photo-light[data-theme="light"] #scene svg,
 html.photo-dark[data-theme="dark"] .sakura-tree, html.photo-light[data-theme="light"] .sakura-tree { display: none; }
 html.photo-dark[data-theme="dark"] #scene::after, html.photo-light[data-theme="light"] #scene::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, rgba(8, 4, 20, 0.55), rgba(8, 4, 20, 0) 62%); }
