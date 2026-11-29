@@ -1,4 +1,5 @@
 import { renderMarkdown } from "/markdown.js";
+import { highlightIn } from "/highlight.js";
 
 const $ = (id) => document.getElementById(id);
 const log = $("log"), convo = $("convo"), form = $("chat-form"), input = $("msg"), send = $("send");
@@ -99,6 +100,7 @@ function addAi(text) {
   const md = document.createElement("div");
   md.className = "md";
   md.innerHTML = renderMarkdown(text);
+  highlightIn(md);
   const actions = document.createElement("div");
   actions.className = "msg-actions";
   const copy = document.createElement("button");

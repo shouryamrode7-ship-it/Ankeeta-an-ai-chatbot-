@@ -88,7 +88,7 @@
   const ctx = cv.getContext("2d");
   const colors = ["#ffc9da", "#ffb7cf", "#ffd9e5", "#ff9fbf", "#ffe3ec"];
   const root = document.documentElement;
-  const wanted = () => (innerWidth < 700 ? 14 : innerWidth < 1100 ? 22 : 30);
+  const wanted = () => (innerWidth < 700 ? 8 : innerWidth < 1100 ? 13 : 18);
   let w = 0, h = 0, petals = [], t = 0;
 
   function resize() {
@@ -105,7 +105,7 @@
       x: initial ? r(0, w) : r(w * 0.4, w + 140), y: initial ? r(-h * 0.1, h) : r(-80, -10),
       vx: -r(10, 30), vy: r(20, 45), size, rot: r(0, 6.28), vr: r(-1.2, 1.2), baseVr: r(-1.2, 1.2),
       flip: r(0, 6.28), fs: r(1.5, 3.2), ph: r(0, 6.28), pulse: 0, color: colors[(Math.random() * colors.length) | 0],
-      alpha: r(0.75, 0.95), temp: !!temp,
+      alpha: r(0.55, 0.85), temp: !!temp,
     };
   }
   function fill() {
