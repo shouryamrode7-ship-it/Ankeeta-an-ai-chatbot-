@@ -58,18 +58,6 @@ export function createApp(deps: AppDeps): Express {
     res.setHeader("Cache-Control", "no-store");
     next();
   });
-  // Broad per-IP ceiling for everything except signed webhooks (those are authenticated by signature).
-  app.use(
-    rateLimit({
-      windowMs: 60_000,
-      limit: 300,
-      standardHeaders: "draft-7",
-      legacyHeaders: false,
-      skip: (req) => req.path.startsWith("/webhook/"),
-      message: { error: "Too many requests, slow down a little." },
-    }),
-  );
-
   app.use(createHealthRouter(config));
   app.use(createLinksRouter(config));
 
@@ -116,6 +104,19 @@ export function createApp(deps: AppDeps): Express {
     res.sendFile("index.html", { root: PUBLIC_DIR });
   });
   app.use(express.static(PUBLIC_DIR, { index: "index.html", extensions: ["html"] }));
+
+  // Broad per-IP ceiling for dynamic routes only. Static files are served above this, so many visitors
+  // behind one shared IP (campus, office Wi-Fi) can still load the page.
+  app.use(
+    rateLimit({
+      windowMs: 60_000,
+      limit: 300,
+      standardHeaders: "draft-7",
+      legacyHeaders: false,
+      skip: (req) => req.path.startsWith("/webhook/"),
+      message: { error: "Too many requests, slow down a little." },
+    }),
+  );
 
   app.use((_req, res) => {
     res.status(404).json({ error: "Not found" });
