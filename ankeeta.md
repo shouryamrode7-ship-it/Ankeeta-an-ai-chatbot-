@@ -99,7 +99,7 @@ Everything is served statically. All scripts are external files because the CSP 
 | `bg-night.webp`, `bg-day.webp` | The two background photos |
 | `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` | Sakura icon |
 | `vendor/` | pdf.js 4.10.38 (loaded on demand to read PDFs) |
-| `linkedin.html/js`, `springy.html`, `style.css` | Optional LinkedIn helper page, standalone springy demo, legacy styles |
+| `linkedin.html/js`, `style.css` | Optional LinkedIn helper page and its styles |
 
 ### Features (all real, no placeholder buttons)
 
@@ -145,8 +145,8 @@ npm run build && npm start  # production
 **Deploy (Render, free tier):** auto-deploys when you push. Update steps used throughout this project (PowerShell):
 
 ```
-Expand-Archive -Force ankeeta.zip C:\Users\Shourya\hackathons
-cd C:\Users\Shourya\hackathons\ankeeta
+Expand-Archive -Force ankeeta.zip C:\Users\Shourya\PROJECTS\CHATBOT
+cd C:\Users\Shourya\PROJECTS\CHATBOT\ankeeta
 git add .
 git commit -m "message"
 git push
