@@ -1,12 +1,12 @@
 {
   "name": "ankeeta",
   "version": "1.0.0",
-  "description": "Ankeeta – a friendly, talkative AI companion for Instagram DMs and LinkedIn (draft-reply).",
+  "description": "Ankeeta – a friendly, talkative AI companion chatbot that runs in the browser.",
   "private": true,
   "type": "module",
   "main": "dist/index.js",
   "engines": {
-    "node": ">=20"
+    "node": ">=22.13"
   },
   "scripts": {
     "dev": "tsx watch src/index.ts",
