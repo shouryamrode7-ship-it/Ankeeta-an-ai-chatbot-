@@ -9,7 +9,7 @@ Ankeeta is a friendly, talkative AI companion chatbot with a soft, feminine pers
 - **Live site:** https://ankeeta-an-ai-chatbot.onrender.com (Render free tier, auto-deploys on every commit)
 - **Repository:** `shouryamrode7-ship-it/ankeeta-an-ai-chatbot-` on GitHub
 - **Creator:** Shourya Rode
-  - Instagram: https://www.instagram.com/shourya_iith/
+  - Instagram: https://www.instagram.com/debugging_shourya/
   - LinkedIn: https://www.linkedin.com/in/shourya-rode-83a898410/
   - GitHub: https://github.com/shouryamrode7-ship-it
 
